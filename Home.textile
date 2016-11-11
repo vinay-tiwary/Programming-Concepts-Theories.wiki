@@ -32,3 +32,14 @@ A. Bit - Atomic Unit of data
    Exabyte
    Zettabyte
    Yottabyte
+
+Q. What is designated initialization in structures?
+A. Designated Initialization allows structure members to be initialized in any order. This feature has been added in C99 standard.
+<pre><code>
+struct Point { int x, y, z; };
+int main() {
+// Examples of initializtion using designated initialization 
+    struct Point p1 = {.y = 0, .z = 1, .x = 2};
+    struct Point p2 = {.x = 20};
+}
+</code></pre>
