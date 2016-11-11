@@ -43,3 +43,34 @@ int main() {
     struct Point p2 = {.x = 20};
 }
 </code></pre>
+
+Q. What is volatile keyword? Why is it needed in C?
+A. "Barrgroup Answer":http://www.barrgroup.com/Embedded-Systems/How-To/C-Volatile-Keyword
+   "Stack overflow Answer":http://stackoverflow.com/questions/246127/why-is-volatile-needed-in-c
+
+Q. What is L-Value & R-Value?
+A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
+
+Q. What is difference between i++ and ++i?
+A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
+
+Q. What is dangling pointer?
+A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
+
+Q. Memory Layout of C Programs?
+A. "Memory Layout of C programs":http://www.geeksforgeeks.org/memory-layout-of-c-program/
+
+Q. What is memory leak?
+A. "geeksforgeeks":http://www.geeksforgeeks.org/what-is-memory-leak-how-can-we-avoid/
+
+Q. Can a variable be both const and volatile? 
+A. Yes! The const means that the variable cannot be assigned a new value. The value can be changed by other code or pointer. "geekinterview.com":http://www.geekinterview.com/question_details/3337
+
+Q. what is Token-Pasting operator?
+A. "Token Pasting operator":https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html
+<pre><code>
+#define merge(a, b) a##b
+int main() {
+    printf("%d ", merge(12, 34)); // Output: 1234
+}
+</code></pre>
