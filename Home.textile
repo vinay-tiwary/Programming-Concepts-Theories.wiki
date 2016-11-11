@@ -66,7 +66,7 @@ A. "geeksforgeeks":http://www.geeksforgeeks.org/what-is-memory-leak-how-can-we-a
 Q. Can a variable be both const and volatile? 
 A. Yes! The const means that the variable cannot be assigned a new value. The value can be changed by other code or pointer. "geekinterview.com":http://www.geekinterview.com/question_details/3337
 
-Q. what is Token-Pasting operator?
+Q. What is Token-Pasting operator?
 A. "Token Pasting operator":https://gcc.gnu.org/onlinedocs/cpp/Concatenation.html
 <pre><code>
 #define merge(a, b) a##b
@@ -74,3 +74,13 @@ int main() {
     printf("%d ", merge(12, 34)); // Output: 1234
 }
 </code></pre>
+
+Q. What is difference between calloc and malloc?
+A. "Calloc and malloc":http://cs-fundamentals.com/tech-interview/c/difference-between-malloc-and-calloc.php
+
+Q. What is difference between kmalloc and vmalloc?
+A. "kmalloc and vmalloc":http://www.emblogic.com/blog/10/difference-between-kmalloc-and-vmalloc/
+
+Q. Different methods for swapping two numbers.
+A. "Swap two numbers":http://www.emblogic.com/blog/09/different-methods-of-swapping-2-numbers/
+
