@@ -11,3 +11,9 @@ Data types can be classified as follows -
      - Structures
      - Union
      - Functions
+
+Q. What is Enum?
+A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
+
+Q. What is Data Alignment?
+A. "Data Alignment by IBM":https://www.ibm.com/developerworks/library/pa-dalign/
