@@ -1,4 +1,5 @@
 Welcome to the Programming-Concepts-Theories wiki!
+
 Q. What is data type in C?
 A. It is extensive system used for declaring variables or functions of different types. The type of a variable determines how much space it occupies in storage and how the bit pattern stored is interpreted.
 Data types can be classified as follows -
@@ -17,3 +18,17 @@ A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
 
 Q. What is Data Alignment?
 A. "Data Alignment by IBM":https://www.ibm.com/developerworks/library/pa-dalign/
+
+Q. Data Units
+A. Bit - Atomic Unit of data
+   Nibble - 4 Bits
+   Byte - 8 Bits
+   Word - 16 Bits 
+   Kilobyte (KB) - 1024 Byte
+   Megabyte (MB) - 1024 Kb
+   Gigabyte (GB) - 1024 Mb
+   Terabyte (TB) - 1024 Gb
+   Petabyte
+   Exabyte
+   Zettabyte
+   Yottabyte
