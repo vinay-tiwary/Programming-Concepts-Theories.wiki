@@ -9,7 +9,7 @@ Data types can be classified as follows -
 * Derived / User defined types - They include 
      - Pointers
      - Array
-     - Structures
+     - Structure's
      - Union
      - Functions
 
@@ -104,4 +104,4 @@ Q. When will you use recursion and iteration?
 Q. Where does global variable are stored?
 Q. Where are function calls and it's parameters are stored?
 Q. kmalloc, its parameters and it's flags?
-Q. 
+Q. What is static and dynamic libraries?
