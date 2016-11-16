@@ -87,4 +87,21 @@ A. "Swap two numbers":http://www.emblogic.com/blog/09/different-methods-of-swapp
 Q. What is the efficient way to multiply a number by 7?
 A. Shift number by 3 and then subtract the result from original number. "GeeksForGeek":http://www.geeksforgeeks.org/efficient-way-to-multiply-with-7/
 
+Q. When does segfault comes in C?
+Q. Can I allocate memory in interrupt handlers?
+Q. How to detect memory leak in Kernel Space?
+Q. What is cache? What is read through and write back into cache?
+Q. If servers goes down, what happens to an existing TCP connection?
+Q. Which structure will you use to find 501 element in a 1000 element data?
+Q. Why don't kernel usage buffers allocated into user space?
+Q. What happens when I call write system call?
+Q. Locks into kernel?
+Q. How would you detect dead lock into Kernel?
+Q. Can I use mutex in interrupt handlers?
+Q. What are pages?
+Q. How does vmalloc manages memory allocation?
+Q. When will you use recursion and iteration?
+Q. Where does global variable are stored?
+Q. Where are function calls and it's parameters are stored?
+Q. kmalloc, its parameters and it's flags?
 Q. 
