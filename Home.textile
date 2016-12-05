@@ -105,3 +105,4 @@ Q. Where does global variable are stored?
 Q. Where are function calls and it's parameters are stored?
 Q. kmalloc, its parameters and it's flags?
 Q. What is static and dynamic libraries?
+Q. Why do we typecast when we use malloc()?
