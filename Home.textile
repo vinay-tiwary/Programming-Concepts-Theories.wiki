@@ -89,11 +89,29 @@ A. Shift number by 3 and then subtract the result from original number. "GeeksFo
 
 Q. When does segfault comes in C?
 A. "Cprogramming.com":http://www.cprogramming.com/debugging/segfaults.html
+   "go4expert.com":http://www.go4expert.com/articles/reasons-segmentation-fault-c-t27220/
+
+Q. What is an interrupt? What is top halves, bottom halves?
+A. "Interrupt":https://notes.shichao.io/lkd/ch7/
+
 Q. Can I allocate memory in interrupt handlers?
+A. Yes! You can allocate but you should not. Allocate before calling interrupt and free it after it's handled like garbage collector.
+   This is for a networking app and the interrupt is the callback/receiver function from the packet driver. So depending on traffic the frequency can be anything from 0 calls/sec up to several 1000 calls/sec. It's not going to be allocating 1000s of times per second, the buffers are re-used and a simple garbage collector frees them when it sees we have more buffers than we need. I just don't like keeping them around when we don't need them, eg when there is no traffic.
+
+Telling in advance whether or not we're going to need more memory. Not really I guess. It'd be possible to always have at least 1 spare buffer, so we'd know one call in advance that we need more? Waiting for another task to allocate memory for us would be too slow I think, the receiver would either have to sit and wait for that, or drop the packet.
+
 Q. How to detect memory leak in Kernel Space?
-Q. What is cache? What is read through and write back into cache?
+A. "kmemleak":https://www.kernel.org/doc/html/latest/dev-tools/kmemleak.html
+   "kedr":https://github.com/euspectre/kedr/wiki
+
+Q. What is cache? What is write through, write around and write back into cache?
+A. Cache memory, also called CPU memory, is random access memory (RAM) that a computer microprocessor can access more quickly than it can access regular RAM. This memory is typically integrated directly with the CPU chip or placed on a separate chip that has a separate bus interconnect with the CPU.
+"Cache and it's methods":http://www.computerweekly.com/feature/Write-through-write-around-write-back-Cache-explained
+
 Q. If servers goes down, what happens to an existing TCP connection?
-Q. Which structure will you use to find 501 element in a 1000 element data?
+Q. Which structure will you use to find 501 element in a 1000 element data? (Find median)
+A. "Heap Sort, Self Balancing Tree etc":http://stackoverflow.com/questions/11361320/data-structure-to-find-median
+
 Q. Why don't kernel usage buffers allocated into user space?
 Q. What happens when I call write system call?
 Q. Locks into kernel?
@@ -107,3 +125,8 @@ Q. Where are function calls and it's parameters are stored?
 Q. kmalloc, its parameters and it's flags?
 Q. What is static and dynamic libraries?
 Q. Why do we typecast when we use malloc()?
+
+Q. Tools for debugging
+A. gdb - To analyze core dump files
+   valgrind - To analyze memory leaks
+   perf top - To analyze which function spending how much time
