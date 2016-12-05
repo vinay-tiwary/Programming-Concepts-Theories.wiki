@@ -88,6 +88,7 @@ Q. What is the efficient way to multiply a number by 7?
 A. Shift number by 3 and then subtract the result from original number. "GeeksForGeek":http://www.geeksforgeeks.org/efficient-way-to-multiply-with-7/
 
 Q. When does segfault comes in C?
+A. "Cprogramming.com":http://www.cprogramming.com/debugging/segfaults.html
 Q. Can I allocate memory in interrupt handlers?
 Q. How to detect memory leak in Kernel Space?
 Q. What is cache? What is read through and write back into cache?
