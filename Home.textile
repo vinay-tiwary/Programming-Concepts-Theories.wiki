@@ -156,6 +156,9 @@ A. "Static and Dynamic Libraries": http://cs-fundamentals.com/c-programming/stat
 Q. Why do we typecast when we use malloc()?
 A. malloc()or calloc() returns void * which can be assigned to any pointer type .In C it's not necessary to typecast the void* since it's implicitly done by compiler.But in c++ it will give you error if you won't typecast.
 
+Q. Process vs Threads
+A. "Prcoess and Threads":http://www.geeksforgeeks.org/multithreading-c-2/
+
 Q. Tools for debugging
 A. gdb - To analyze core dump files
    valgrind - To analyze memory leaks
