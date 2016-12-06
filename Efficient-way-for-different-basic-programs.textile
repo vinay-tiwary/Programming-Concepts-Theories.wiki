@@ -22,3 +22,5 @@ multiply(res[], x)
 * Update res[i] by storing last digit of prod in it.
 * Update carry by storing remaining digits in carry.
 3) Put all digits of carry in res[] and increase res_size by number of digits in carry.
+
+"See the implementation":https://github.com/vinay-tiwary/Programming-Concepts-Theories/blob/master/Factorial.c
