@@ -59,6 +59,7 @@ A. "Vishnu's Guide":https://github.com/vishnu430/programming/wiki
 
 Q. Memory Layout of C Programs?
 A. "Memory Layout of C programs":http://www.geeksforgeeks.org/memory-layout-of-c-program/
+   "Memory Layout":https://www.hackerearth.com/practice/notes/memory-layout-of-c-program/
 
 Q. What is memory leak?
 A. "geeksforgeeks":http://www.geeksforgeeks.org/what-is-memory-leak-how-can-we-avoid/
@@ -115,18 +116,49 @@ A. "Heap Sort, Self Balancing Tree etc":http://stackoverflow.com/questions/11361
 Q. Why don't kernel usage buffers allocated into user space?
 Q. What happens when I call write system call?
 Q. Locks into kernel?
+A. Check the separate wiki page for this
+
 Q. How would you detect dead lock into Kernel?
+A. Linux has an inbuilt feature - lockdep to detect deadlocks.
+   "How to Use lockdep":http://stackoverflow.com/questions/20892822/how-to-use-lockdep-feature-in-linux-kernel-for-deadlock-detection
+   "Deadlock and detection methods":http://cmdlinelinux.blogspot.in/2014/01/linux-kernel-deadlocks-and-how-to-avoid.html
+
 Q. Can I use mutex in interrupt handlers?
-Q. What are pages?
+A. No. This depends on the OS, but generally you can't acquire a mutex in an interrupt handler because mutexes block when contended, placing the process on a wait queue, putting the process to sleep, and scheduling a new process to run. On most systems, interrupt handlers aren't processes. They don't have schedulable entities backing them. Therefore they cannot block and cannot acquire a mutex.
+
+Moreover, generally you wouldn't want to acquire a mutex in an interrupt handler, even if you could, as the interrupt handler is designed to run quickly. The potential of a mutex blocking would defeat that goal many times over.
+
+For these reasons, systems often divide interrupt processing into two halves. The interrupt handler is the "top half," it runs synchronously in response to the interrupt, is expected to be fast, and has no process context thus cannot block (often it steals the context of whatever it interrupted). Any laborious work is scheduled for later, in the "bottom half" of interrupt processing. Often the bottom half runs in a kernel thread and thus may acquire mutexes.
+
+Q. What is virtual memory and paging?
+A. "Virtual Memory":https://www.tutorialspoint.com/operating_system/os_virtual_memory.htm
+
+Q. What is thrashing?
+A. In operating systems that implement a virtual memory space the programs allocate memory from an address space that may be much larger than the actual amount of RAM the system possesses. The OS is responsible for deciding which programs "memory" is in actual RAM. It needs a place to keep things while they are "out". This is what is called "swap space", as the OS is swapping things in and out as needed. When this swapping activity is occurring such that it is the major consumer of the CPU time, then you are effectively thrashing. You prevent it by running fewer programs, writing programs that use memory more efficiently, adding RAM to the system, or maybe even by increasing the swap size.
+
+A page fault occurs when the memory access requested (from the virtual address space) does not map to something that is in RAM. A page must then be sent from RAM to swap, so that the requested new page can be brought from swap to RAM. As you might imagine, 2 disk I/Os for a RAM read tends to be pretty poor performance
+
 Q. How does vmalloc manages memory allocation?
+A. "vmalloc":http://www.makelinux.net/books/lkd2/ch11lev1sec5
+   "kmalloc & vmalloc":http://www.roman10.net/2011/07/29/linux-kernel-programmingmemory-allocation/
+
 Q. When will you use recursion and iteration?
-Q. Where does global variable are stored?
-Q. Where are function calls and it's parameters are stored?
+A. An iterative function is one that loops to repeat some part of the code, and a recursive function is one that calls itself again to repeat the code.
+So, which method is best? Well, obviously it depends on what you're trying to do - not all processes will provide an obvious recursive solution. Where they exist, recursive solutions tend to be more elegant, but can potentially be more difficult to understand (an important point to bear in mind if other people are going to be maintaining your code).
+
+Recursive functions may also be executed more slowly (depending on your environment). Each time a function is called, certain values are placed onto the stack - this not only takes time, but can eat away at your resources if your function calls itself many times. In extreme examples you could run out of stack space. Functions that just iterate make no such demands on stack space, and may be more efficient where memory is limited.
+
 Q. kmalloc, its parameters and it's flags?
+
 Q. What is static and dynamic libraries?
+A. "Static and Dynamic Libraries": http://cs-fundamentals.com/c-programming/static-and-dynamic-linking-in-c.php
+
 Q. Why do we typecast when we use malloc()?
+A. malloc()or calloc() returns void * which can be assigned to any pointer type .In C it's not necessary to typecast the void* since it's implicitly done by compiler.But in c++ it will give you error if you won't typecast.
 
 Q. Tools for debugging
 A. gdb - To analyze core dump files
    valgrind - To analyze memory leaks
    perf top - To analyze which function spending how much time
+   lockdep - built in linux feature to detect deadlock in kernel
+   helgrind - part of valgrind. Find more on Internet.
