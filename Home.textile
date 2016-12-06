@@ -159,6 +159,9 @@ A. malloc()or calloc() returns void * which can be assigned to any pointer type 
 Q. Process vs Threads
 A. "Prcoess and Threads":http://www.geeksforgeeks.org/multithreading-c-2/
 
+Q. Socket Programming Basics
+A. "Socket programming":http://www.thegeekstuff.com/2011/12/c-socket-programming/?utm_source=feedburner
+
 Q. Tools for debugging
 A. gdb - To analyze core dump files
    valgrind - To analyze memory leaks
