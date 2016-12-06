@@ -16,17 +16,13 @@ Thankfully, Linus made the excellent design decision of keeping SMP and UP kerne
 
 Atomic Operators
 We cover atomic operators initially for two reasons. First, they are the simplest of the approaches to kernel synchronization and thus the easiest to understand and use. Second, the complex locking primitives are built off them. In this sense, they are the building blocks of the kernel's locks. Atomic operators are operations, like add and subtract, which perform in one uninterruptible operation. Consider the previous example of i++. If we could read i, increment it and write it back to memory in one uninterruptible operation, the race condition discussed above would not be an issue. Atomic operators provide these uninterruptible operations. Two types exist: methods that operate on integers and methods that operate on bits. The integer operations work like this:
-`
+<pre><code><pre><code>
 atomic_t v;
-
 atomic_set(&v, 5);  /* v = 5 (atomically) */
-
 atomic_add(3, &v);  /* v = v + 3 (atomically) */
-
 atomic_dec(&v);             /* v = v - 1 (atomically) */
-
 printf("This will print 7: %d\n", atomic_read(&v));
-`
+</code></pre></code></pre>
 They are simple. There are, however, little caveats to keep in mind when using atomics. First, you obviously cannot pass an atomic_t to anything but one of the atomic operators. Likewise, you cannot pass anything to an atomic operator except an atomic_t. Finally, because of the limitations of some architectures, do not expect atomic_t to have more than 24 usable bits. See the “Function Reference” Sidebar for a list of all atomic integer operations.
 
 Function Reference
