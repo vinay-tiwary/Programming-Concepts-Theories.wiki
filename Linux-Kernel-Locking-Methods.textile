@@ -31,28 +31,28 @@ The next group of atomic methods is those that operate on individual bits. They 
 
 Spinlocks
 For anything more complicated than trivial examples like those above, a more complete locking solution is needed. The most common locking primitive in the kernel is the spinlock, defined in include/asm/spinlock.h and include/linux/spinlock.h. The spinlock is a very simple single-holder lock. If a process attempts to acquire a spinlock and it is unavailable, the process will keep trying (spinning) until it can acquire the lock. This simplicity creates a small and fast lock. The basic use of the spinlock is:
-`
+<pre><code>
 spinlock_t mr_lock = SPIN_LOCK_UNLOCKED;
 unsigned long flags;
 spin_lock_irqsave(&mr_lock, flags);
 /* critical section ... */
 spin_unlock_irqrestore(&mr_lock, flags);
-`
+</code></pre>
 The use of spin_lock_irqsave() will disable interrupts locally and provide the spinlock on SMP. This covers both interrupt and SMP concurrency issues. With a call to spin_unlock_irqrestore(), interrupts are restored to the state when the lock was acquired. With a UP kernel, the above code compiles to the same as:
-`
+<pre><code>
 unsigned long flags;
 save_flags(flags);
 cli();
 /* critical section ... */
 restore_flags(flags);
-`
+</code></pre>
 which will provide the needed interrupt concurrency protection without unneeded SMP protection. Another variant of the spinlock is spin_lock_irq(). This variant disables and re-enables interrupts unconditionally, in the same manner as cli() and sti(). For example:
-`
+<pre><code>
 spinlock_t mr_lock = SPIN_LOCK_UNLOCKED;
 spin_lock_irq(&mr_lock);
 /* critical section ... */
 spin_unlock_irq(&mr_lock);
-`
+</code></pre>
 This code is only safe when you know that interrupts were not already disabled before the acquisition of the lock. As the kernel grows in size and kernel code paths become increasingly hard to predict, it is suggested you not use this version unless you really know what you are doing.
 All of the above spinlocks assume the data you are protecting is accessed in both interrupt handlers and normal kernel code. If you know your data is unique to user-context kernel code (e.g., a system call), you can use the basic spin_lock() and spin_unlock() methods that acquire and release the specified lock without any interaction with interrupts.
 
@@ -74,21 +74,21 @@ Semaphores are manipulated via two methods: down (historically P) and up (histor
 Semaphore use is simple in Linux. To attempt to acquire a semaphore, call the down_interruptible() function. This function decrements the usage count of the semaphore. If the new value is less than zero, the calling process is added to the wait queue and blocked. If the new value is zero or greater, the process obtains the semaphore and the call returns 0. If a signal is received while blocking, the call returns -EINTR and the semaphore is not acquired.
 
 The up() function, used to release a semaphore, increments the usage count. If the new value is greater than or equal to zero, one or more tasks on the wait queue will be woken up:
-`
+<pre><code>
 struct semaphore mr_sem;
 sema_init(&mr_sem, 1);      /* usage count is 1 */
 if (down_interruptible(&mr_sem))
   /* semaphore not acquired; received a signal ... */
 /* critical region (semaphore acquired) ... */
 up(&mr_sem);
-`
+</code></pre>
 The Linux kernel also provides the down() function, which differs in that it puts the calling task into an uninterruptible sleep. A signal received by a process blocked in uninterruptible sleep is ignored. Typically, developers want to use down_interruptible(). Finally, Linux provides the down_trylock() function, which attempts to acquire the given semaphore. If the call fails, down_trylock() will return nonzero instead of blocking.
 
 Reader/Writer Locks
 In addition to the standard spinlock and semaphore implementations, the Linux kernel provides reader/writer variants that divide lock usage into two groups: reading and writing. Since it is typically safe for multiple threads to read data concurrently, so long as nothing modifies the data, reader/writer locks allow multiple concurrent readers but only a single writer (with no concurrent readers). If your data access naturally divides into clear reading and writing patterns, especially with a greater amount of reading than writing, the reader/writer locks are often preferred.
 
 The reader/writer spinlock is called an rwlock and is used similarly to the standard spinlock, with the exception of separate reader/writer locking:
-`
+<pre><code>
 rwlock_t mr_rwlock = RW_LOCK_UNLOCKED;
 read_lock(&mr_rwlock);
 /* critical section (read only) ... */
@@ -96,9 +96,9 @@ read_unlock(&mr_rwlock);
 write_lock(&mr_rwlock);
 /* critical section (read and write) ... */
 write_unlock(&mr_rwlock);
-`
+</code></pre>
 Likewise, the reader/writer semaphore is called an rw_semaphore and use is identical to the standard semaphore, plus the explicit reader/writer locking:
-`
+<pre><code>
 struct rw_semaphore mr_rwsem;
 init_rwsem(&mr_rwsem);
 down_read(&mr_rwsem);
@@ -107,18 +107,18 @@ up_read(&mr_rwsem);
 down_write(&mr_rwsem);
 /* critical region (read and write) ... */
 up_write(&mr_rwsem);
-`
+</code></pre>
 Use of reader/writer locks, where appropriate, is an appreciable optimization. Note, however, that unlike other implementations reader locks cannot be automatically upgraded to the writer variant. Therefore, attempting to acquire exclusive access while holding reader access will deadlock. Typically, if you know you will need to write eventually, obtain the writer variant of the lock from the beginning. Otherwise, you will need to release the reader lock and re-acquire the lock as a writer. If the distinction between code that writes and reads is muddled such as this, it may be indicative that reader/writer locks are not the best choice.
 
 Big-Reader Locks
 Big-reader locks (brlocks), defined in include/linux/brlock.h, are a specialized form of reader/writer locks. Big-reader locks, designed by Red Hat's Ingo Molnar, provide a spinning lock that is very fast to acquire for reading but incredibly slow to acquire for writing. Therefore, they are ideal in situations where there are many readers and few writers.
 
 While the behavior of brlocks is different from that of rwlocks, their usage is identical with the lone exception that brlocks are predefined in brlock_indices (see brlock.h):
-`
+<pre><code>
 br_read_lock(BR_MR_LOCK);
 /* critical region (read only) ... */
 br_read_unlock(BR_MR_LOCK);
-`
+</code></pre>
 Use of brlocks is currently confined to a few special cases. Due to the large penalty for exclusive write access, it should probably stay that way.
 
 The Big Kernel Lock
@@ -127,11 +127,11 @@ Linux contains a global kernel lock, kernel_flag, that was originally introduced
 The global kernel lock is called the big kernel lock or BKL. It is a spinning lock that is recursive; therefore two consecutive requests for it will not deadlock the process (as they would for a spinlock). Further, a process can sleep and even enter the scheduler while holding the BKL. When a process holding the BKL enters the scheduler, the lock is dropped so other processes can obtain it. These attributes of the BKL helped ease the introduction of SMP during the 2.0 kernel series. Today, however, they should provide plenty of reason not to use the lock.
 
 Use of the big kernel lock is simple. Call lock_kernel() to acquire the lock and unlock_kernel() to release it. The routine kernel_locked() will return nonzero if the lock is held, zero if not. For example:
-`
+<pre><code>
 lock_kernel();
 /* critical region ... */
 unlock_kernel();
-`
+</code></pre>
 Preemption Control
 Starting with the 2.5 development kernel (and 2.4 with an available patch), the Linux kernel is fully preemptible. This feature allows processes to be preempted by higher-priority processes, even if the current process is running in the kernel. A preemptible kernel creates many of the synchronization issues of SMP. Thankfully, kernel preemption is synchronized by SMP locks, so most issues are solved automatically by writing SMP-safe code. A few new locking issues, however, are introduced. For example, a lock may not protect per-CPU data because it is implicitly locked (it is safe because it is unique to each CPU) but is needed with kernel preemption.
 
