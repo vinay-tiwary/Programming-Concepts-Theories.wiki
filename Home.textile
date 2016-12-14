@@ -168,3 +168,15 @@ A. gdb - To analyze core dump files
    perf top - To analyze which function spending how much time
    lockdep - built in linux feature to detect deadlock in kernel
    helgrind - part of valgrind. Find more on Internet.
+
+
+Q. Stable sorting & Unstable sorting
+   Stable Sorting - Which doesn't change sequence of appearance of items in the original
+   Unstable Sorting - Which changes sequence of appearance of items in the original
+
+Q. Adaptive & Non-adaptive sorting
+   Adaptive Sorting - Which takes advantage of already sorted elements in the list
+   Non-Adaptive Sorting - Which doesn't take advantage, and force every element to be re-ordered
+
+
+   
