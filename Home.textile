@@ -110,11 +110,15 @@ A. Cache memory, also called CPU memory, is random access memory (RAM) that a co
 "Cache and it's methods":http://www.computerweekly.com/feature/Write-through-write-around-write-back-Cache-explained
 
 Q. If servers goes down, what happens to an existing TCP connection?
+A. Server sends reset packet to client when packet is received from old connection.
+
 Q. Which structure will you use to find 501 element in a 1000 element data? (Find median)
 A. "Heap Sort, Self Balancing Tree etc":http://stackoverflow.com/questions/11361320/data-structure-to-find-median
 
 Q. Why don't kernel usage buffers allocated into user space?
+
 Q. What happens when I call write system call?
+
 Q. Locks into kernel?
 A. Check the separate wiki page for this
 
@@ -130,8 +134,31 @@ Moreover, generally you wouldn't want to acquire a mutex in an interrupt handler
 
 For these reasons, systems often divide interrupt processing into two halves. The interrupt handler is the "top half," it runs synchronously in response to the interrupt, is expected to be fast, and has no process context thus cannot block (often it steals the context of whatever it interrupted). Any laborious work is scheduled for later, in the "bottom half" of interrupt processing. Often the bottom half runs in a kernel thread and thus may acquire mutexes.
 
-Q. What is virtual memory and paging?
+Q. What is virtual memory and paging? What is thrashing?
 A. "Virtual Memory":https://www.tutorialspoint.com/operating_system/os_virtual_memory.htm
+   "Virtual Memory":http://www.studytonight.com/operating-system/virtual-memory
+
+Q. What is default page size in linux and how to check it?
+A. The hardware (specifically, the MMU, which is part of the CPU) determines what page sizes are possible. There is no relation to the processor register size and only an indirect relation to the address space size (in that the MMU determines both).
+
+Almost all architectures support a 4kB page size. Some architectures support larger pages (and a few also support smaller pages), but 4kB is a very widespread default.
+
+Linux supports two page sizes:
+
+Normal-sized pages, which I believe are 4kB by default on all architectures, though some architectures allow other values, e.g. 16kB on ARM64 or 8kB, 16kB or 64kB on IA64. These correspond to the deepest level of descriptors on the MMU (what Linux calls PTE).
+Huge pages, if compiled in (CONFIG_HUGETLB_PAGE is necessary, and CONFIG_HUGETLBFS as well for most uses). This corresponds to the second-deepest level of MMU descriptors (what Linux calls PMD) (or at least it usually does, I don't know if this holds on all architectures).
+The page size is a compromise between memory usage, memory usage and speed.
+
+A larger page size means more waste when a page is partially used, so the system runs out of memory sooner.
+A deeper MMU descriptor level means more kernel memory for page tables.
+A deeper MMU descriptor level means more time spent in page table traversal.
+The gains of larger page sizes are tiny for most applications, whereas the cost is substantial. This is why most systems use only normal-sized pages.
+
+You can query the (normal) page size on your system with the getconf utility or the C function sysconf.
+
+$ getconf PAGE_SIZE
+4096
+Using huge pages requires mounting the hugetlbfs filesystem and mmapping files there.
 
 Q. What is thrashing?
 A. In operating systems that implement a virtual memory space the programs allocate memory from an address space that may be much larger than the actual amount of RAM the system possesses. The OS is responsible for deciding which programs "memory" is in actual RAM. It needs a place to keep things while they are "out". This is what is called "swap space", as the OS is swapping things in and out as needed. When this swapping activity is occurring such that it is the major consumer of the CPU time, then you are effectively thrashing. You prevent it by running fewer programs, writing programs that use memory more efficiently, adding RAM to the system, or maybe even by increasing the swap size.
