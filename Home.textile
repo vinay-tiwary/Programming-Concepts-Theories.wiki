@@ -205,5 +205,8 @@ Q. Adaptive & Non-adaptive sorting
    Adaptive Sorting - Which takes advantage of already sorted elements in the list
    Non-Adaptive Sorting - Which doesn't take advantage, and force every element to be re-ordered
 
+Q. How do you count total number or words and their occurrence in a File?
 
-   
+Q. Which data structure will you use for web categorisation?
+
+Q. Inter process communication ?
