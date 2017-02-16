@@ -210,3 +210,6 @@ Q. How do you count total number or words and their occurrence in a File?
 Q. Which data structure will you use for web categorisation?
 
 Q. Inter process communication ?
+
+Q. What happens when you type google.com?
+A. "DNS Lookup and all":https://github.com/alex/what-happens-when#dns-lookup
