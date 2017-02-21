@@ -219,3 +219,15 @@ Q. What is flow control?
 Q. What is Soft IRQ, Tasklet?
    "Soft IRQ and Tasklets":https://0xax.gitbooks.io/linux-insides/content/interrupts/interrupts-9.html
    "Soft IRQ and Tasklets":https://www.safaribooksonline.com/library/view/understanding-the-linux/0596005652/ch04s07.html
+
+Q. What is Interrupt Priority Level?
+
+Q. What is inode?
+
+Q. What is Major Minor Number?
+
+Q. What data structure you'll use when you receive data from interface??
+
+Q. What is socket? Which all processes can communicate using socket?
+
+Q. What is a thread?
