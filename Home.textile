@@ -231,3 +231,5 @@ Q. What data structure you'll use when you receive data from interface??
 Q. What is socket? Which all processes can communicate using socket?
 
 Q. What is a thread?
+
+Q. What are all the things which gets saved in a context switch?
