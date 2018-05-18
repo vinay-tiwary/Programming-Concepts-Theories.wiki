@@ -205,9 +205,10 @@ Q. Adaptive & Non-adaptive sorting
    Adaptive Sorting - Which takes advantage of already sorted elements in the list
    Non-Adaptive Sorting - Which doesn't take advantage, and force every element to be re-ordered
 
-Q. How do you count total number or words and their occurrence in a File?
+Q. How do you count the total number of words and their occurrence in a File?
 
 Q. Which data structure will you use for web categorisation?
+Ans. Trie Data structure.
 
 Q. Inter process communication ?
 
@@ -228,8 +229,25 @@ Q. What is Major Minor Number?
 
 Q. What data structure you'll use when you receive data from interface??
 
-Q. What is socket? Which all processes can communicate using socket?
+Q. What is socket? Which all processes can communicate using a socket?
 
 Q. What is a thread?
 
-Q. What are all the things which gets saved in a context switch?
+Q. What are all the things which get saved in a context switch?
+
+Q. What happnes when a packet enter into L4,L3,L2?
+Ans: Packet header, encapsulation, routing, arp etc. Find all.
+
+Q. Consider the following program -
+   extern int var=0;
+   int main (){
+       var = 100;
+       printf("var: %d", var);
+       return 0;
+   }
+   What will be the output of the program?
+Ans. It will not compile. Extern means it's declared somewhere else. Check difference between declaration and definition.
+
+Q. What happens when you execute printf?
+Ans. Trace all system calls.
+
