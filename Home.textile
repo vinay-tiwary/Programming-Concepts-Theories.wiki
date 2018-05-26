@@ -251,3 +251,8 @@ Ans. It will not compile. Extern means it's declared somewhere else. Check diffe
 Q. What happens when you execute printf?
 Ans. Trace all system calls.
 
+Q. What is MTU, Jumbo packet?
+Q. How would you check if the packet is a fragment packet?
+Q. Reverse a string without using extra variable?
+Q. What is control and data plane?
+
