@@ -255,4 +255,12 @@ Q. What is MTU, Jumbo packet?
 Q. How would you check if the packet is a fragment packet?
 Q. Reverse a string without using extra variable?
 Q. What is control and data plane?
+Q. What is a kernel?
+Q. What is a proces? Did a program in infinite while loop is a process?
+Q. What is a thread?
+Q. What is Deadlock? Types of deadlock?
+Q. What do you mean by 32-bit and 64-bit system?
+Q. Rope and match problem
+Q. How is the kernel rate_limit() implemented?
+Q. 
 
