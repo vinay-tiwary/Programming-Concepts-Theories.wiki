@@ -262,5 +262,5 @@ Q. What is Deadlock? Types of deadlock?
 Q. What do you mean by 32-bit and 64-bit system?
 Q. Rope and match problem
 Q. How is the kernel rate_limit() implemented?
-Q. 
+Q. WHat is Daemon? Difference between daemon & process?
 
