@@ -267,4 +267,5 @@ Q. Static extern int in file?
 Q. Macro vs inline function? Which is executed when?
 Q. sizeof struct (int int char)?
 Q. What is padding and how does it helps?
+Q. Fragmentation decision? How does fragment offset work?
 
