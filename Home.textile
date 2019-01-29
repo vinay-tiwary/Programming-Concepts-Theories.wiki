@@ -262,5 +262,9 @@ Q. What is Deadlock? Types of deadlock?
 Q. What do you mean by 32-bit and 64-bit system?
 Q. Rope and match problem
 Q. How is the kernel rate_limit() implemented?
-Q. WHat is Daemon? Difference between daemon & process?
+Q. What is Daemon? Difference between daemon & process?
+Q. Static extern int in file?
+Q. Macro vs inline function? Which is executed when?
+Q. sizeof struct (int int char)?
+Q. What is padding and how does it helps?
 
