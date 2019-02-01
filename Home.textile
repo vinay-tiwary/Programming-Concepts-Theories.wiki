@@ -268,4 +268,10 @@ Q. Macro vs inline function? Which is executed when?
 Q. sizeof struct (int int char)?
 Q. What is padding and how does it helps?
 Q. Fragmentation decision? How does fragment offset work?
+Q. How does malloc works? Does all memory allocation happen when we call malloc? Pagefault to the kernel via processor? The processor generates an exception.
+Q. Bitwise operators in c. >> << & | ^
+Q. Page table and page allocation, what happens when a page fault happens?
+Q. What is RCU?
+Q. Synchronization in the kernel, mutex vs spinlock?
+
 
