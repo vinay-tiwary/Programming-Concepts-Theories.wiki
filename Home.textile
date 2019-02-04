@@ -273,5 +273,12 @@ Q. Bitwise operators in c. >> << & | ^
 Q. Page table and page allocation, what happens when a page fault happens?
 Q. What is RCU?
 Q. Synchronization in the kernel, mutex vs spinlock?
+Q. What happens when you don't typecast and try using void *?
+   int *a = malloc(32<<10);
+   int a = 2;
+   void *b = &a;
+   printf("%d", b);
+
+
 
 
