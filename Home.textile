@@ -268,6 +268,7 @@ Q. Macro vs inline function? Which is executed when?
 Q. Reentrant functions.
 Q. sizeof struct (int int char)?
 Q. What is padding and how does it helps?
+Q. What is cache coherrence?
 Q. Fragmentation decision? How does fragment offset work?
 Q. How does malloc works? Does all memory allocation happen when we call malloc? Pagefault to the kernel via processor? The processor generates an exception.
 Q. Bitwise operators in c. >> << & | ^
