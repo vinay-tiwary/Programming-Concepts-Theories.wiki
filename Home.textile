@@ -281,6 +281,11 @@ Q. What happens when you don't typecast and try using void *?
    void *b = &a;
    printf("%d", b);
 
+Q. What happens when you fire ifconfig?
+   Layer 7 to kernel traversal. What data structure is initialized and what is returned?
+Q. When you connect two interfaces with a lan wire what happens and what packets will you see?
+
+
 
 
 
