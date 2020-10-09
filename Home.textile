@@ -285,6 +285,20 @@ Q. What happens when you fire ifconfig?
    Layer 7 to kernel traversal. What data structure is initialized and what is returned?
 Q. When you connect two interfaces with a lan wire what happens and what packets will you see?
 
+Cisco -
+Q. Register variables in C
+Q. Can the text segment code can be copied to stack and executed?
+Q. How does bt in GDB prints the trace?
+Q. What happens in context switch?
+Q. Can I use static global variable in other files?
+Q. What is static function?
+Q. When do you need a volatile variable?
+Q. Implement memcpy, with optimization.
+Q. How does malloc work internally? How does memory allocated is not given to another process?
+Q. ALTS - Application layer transport security
+Q. What is a process address space?
+Q. What is difference between L3 switch and router?
+
 
 
 
