@@ -287,9 +287,9 @@ Q. When you connect two interfaces with a lan wire what happens and what packets
 
 Cisco -
 Q. Register variables in C
-Q. Can the text segment code can be copied to stack and executed?
+Q. Can the text segment code be copied to stack and executed?
 Q. How does bt in GDB prints the trace?
-Q. What happens in context switch?
+Q. What happens in context switch? system call vs function call?
 Q. Can I use static global variable in other files?
 Q. What is static function?
 Q. When do you need a volatile variable?
@@ -298,7 +298,7 @@ Q. How does malloc work internally? How does memory allocated is not given to an
 Q. ALTS - Application layer transport security
 Q. What is a process address space?
 Q. What is difference between L3 switch and router?
-
+Q. How does kernel decides if the packet is IPv4 or IPv6?
 
 
 
