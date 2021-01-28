@@ -286,19 +286,61 @@ Q. What happens when you fire ifconfig?
 Q. When you connect two interfaces with a lan wire what happens and what packets will you see?
 
 Cisco -
-Q. Register variables in C
-Q. Can the text segment code be copied to stack and executed?
+Q. Register variables in C - https://www.geeksforgeeks.org/understanding-register-keyword/
+Q. Can the text segment code be copied to stack and executed? Don't know, the text segment is read-only and shared by other programs.
 Q. How does bt in GDB prints the trace?
+Quora answer -
+Most computer architectures have a stack area allocated in RAM, that stores a form of a state of the program between function calls in “frames”. The debugger knows how to “walk” and interpret the “frames” in the stack of the binary that is being run under debugger. Among other things, each frame in the stack contains the return address, which is the address to where the CPU must jump back after finishing each nested function call (so, the return address is normally the instruction pointer right between the call + size of the call instruction). At any point in time, some code is running, so a call stack representing the code flow that lead to that point is present, the backtrace just needs to be interpreted. All code that is running is being executed from RAM, where the binaries containing that code are loaded and mapped.
+
+If you pause the execution and ask the debugger for backtrace, it will walk the stack from start of the process to the current point, take every return address from each frame, and try to indentify the binary that is loaded in memory around that address. The debugger knows how to read the memory map, of course. Then it will try to find a symbol (function name) in that binary, which address is the nearest one located before the return address in this frame. This name will be printed in the backtrace, with the offset between the return address and the start of the function with that name.
+
+When you debug a binary with sources, the debugger also reads information from the debug section compiled into the binary, which tells it that “func123+42” is actually “line 1234 of some_file.c”, “func123″ is “void func123(int a)”, and so on.
+
+If we take into consideration the different CPU architectures, calling conventions (ABI), the presence of the OS and libraries, the existence of the user mode and kernel mode stacks, self-modifying code and lots of other things, the full explanation will be much more complicated, of course.
+
 Q. What happens in context switch? system call vs function call?
-Q. Can I use static global variable in other files?
+https://www.thegeekstuff.com/2012/07/system-calls-library-functions/
+malloc is no system call!!
+A system call is a call into kernel code, typically performed by executing an interrupt. The interrupt causes the kernel to take over and perform the requested action, then hands control back to the application. This mode switching is the reason that system calls are slower to execute than an equivalent application-level function.
+
+Q. Can I use a static global variable in other files?
+No. A static global variable is a global variable that can only be accessed by functions in the same C program file as the variable.
+
 Q. What is static function?
+Unlike global functions in C, access to static functions is restricted to the file where they are declared. Therefore, when we want to restrict access to functions, we make them static. Another reason for making functions static can be reuse of the same function name in other files.
+
 Q. When do you need a volatile variable?
+https://www.geeksforgeeks.org/understanding-volatile-qualifier-in-c/
+volatile has semantics for memory visibility. Basically, the value of a volatile field becomes visible to all readers (other threads in particular) after a write operation completes on it. Without volatile, readers could see some non-updated value.
+
+To answer your question: Yes, I use a volatile variable to control whether some code continues a loop. The loop tests the volatile value and continues if it is true. The condition can be set to false by calling a "stop" method. The loop sees false and terminates when it tests the value after the stop method completes execution.
+
+From book - java concurrency in practice -
+When a field is declared volatile, the compiler and runtime
+are put on notice that this variable is shared and that operations on it should not
+be reordered with other memory operations. Volatile variables are not cached in
+registers or in caches where they are hidden from other processors, so a read of a
+volatile variable always returns the most recent write by any thread.
+
 Q. Implement memcpy, with optimization.
+https://www.embedded.com/optimizing-memcpy-improves-speed/
 Q. How does malloc work internally? How does memory allocated is not given to another process?
+http://www.vishalchovatiya.com/how-do-malloc-free-work-in-c/
+it allocates a bit more memory than you asked for. This extra memory(also known as meta-data) used to store information such as the size of the allocated block. And a link to the next free/used a block in a chain of blocks, and sometimes some guard data(that helps the system to detect if you write past the end of your allocated block).
+
 Q. ALTS - Application layer transport security
+
 Q. What is a process address space?
+The address space of a process consists of all linear addresses that the process is
+allowed to use. Each process sees a different set of linear addresses; the address used
+by one process bears no relation to the address used by another. As we will see later,
+the kernel may dynamically modify a process address space by adding or removing
+intervals of linear addresses.
+
 Q. What is difference between L3 switch and router?
+
 Q. How does kernel decides if the packet is IPv4 or IPv6?
+The version field in IP header.
 
 
 
