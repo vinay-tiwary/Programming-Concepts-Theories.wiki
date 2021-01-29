@@ -342,6 +342,12 @@ Q. What is difference between L3 switch and router?
 Q. How does kernel decides if the packet is IPv4 or IPv6?
 The version field in IP header.
 
+Q. What is a kernel?
+Q. What is the use-case of header files?
+Q. Why do we define a prototype?
+Q. Difference b/w virtual memory and physical memory? How does virtual to physical memory conversion work?
+Q. Challenging work.. kerel crash on in packet skb-input null wala story batao..
+
 
 
 
