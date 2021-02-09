@@ -350,5 +350,17 @@ Q. Difference b/w virtual memory and physical memory? How does virtual to physic
 Q. Challenging work.. kerel crash on in packet skb-input null wala story batao..
 
 
+Juniper
+Q. Difference between IPv4 and IPv6?
+Q. How does fragment happens in IPv4 and IPv6?
+Q. How does ARP resolve happens in IPv4 and IPv6?
+Q. What is gracious ARP?
+Q. Two interfaces with different MTU. How does fragment happen?
+Q. Find a loop in linked list and also the point from where loop starts.
+Q. Draw threeway handshake considering window size of 1000 bytes. We have to send 2500 bytes to peer. Draw complete packet exchange with a sequence number. - Window size, mss, sequence number
+
+
+
+
 
 
