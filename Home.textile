@@ -351,7 +351,7 @@ Q. Challenging work.. kerel crash on in packet skb-input null wala story batao..
 
 
 Juniper
-Q. Difference between IPv4 and IPv6?
+Q. Difference between IPv4 and IPv6? Different type of IPv6 addresses.
 Q. How does fragment happens in IPv4 and IPv6?
 Q. How does ARP resolve happens in IPv4 and IPv6?
 Q. What is gracious ARP?
