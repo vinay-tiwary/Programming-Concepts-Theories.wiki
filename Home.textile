@@ -343,10 +343,43 @@ Q. How does kernel decides if the packet is IPv4 or IPv6?
 The version field in IP header.
 
 Q. What is a kernel?
+Kernel is central component of an operating system that manages operations of computer and hardware. It basically manages operations of memory and CPU time. It is core component of an operating system. Kernel acts as a bridge between applications and data processing performed at hardware level using inter-process communication and system calls.
+
+Kernel loads first into memory when an operating system is loaded and remains into memory until operating system is shut down again. It is responsible for various tasks such as disk management, task management, and memory management.
+
+It decides which process should be allocated to processor to execute and which process should be kept in main memory to execute. It basically acts as an interface between user applications and hardware. The major aim of kernel is to manage communication between software i.e. user-level applications and hardware i.e., CPU and disk memory.
+
+Objectives of Kernel :
+
+To establish communication between user level application and hardware.
+Process management - To decide state of incoming processes 
+To control disk management.
+To control memory management.
+To control task management.
+
 Q. What is a scheduler in kernel?
+
 Q. What is the use-case of header files?
+Header files serve two purposes.
+
+System header files declare the interfaces to parts of the operating system. You include them in your program to supply the definitions and declarations you need to invoke system calls and libraries.
+Your own header files contain declarations for interfaces between the source files of your program. Each time you have a group of related declarations and macro definitions all or most of which are needed in several different source files, it is a good idea to create a header file for them.
+Including a header file produces the same results as copying the header file into each source file that needs it. Such copying would be time-consuming and error-prone. With a header file, the related declarations appear in only one place. If they need to be changed, they can be changed in one place, and programs that include the header file will automatically use the new version when next recompiled. The header file eliminates the labor of finding and changing all the copies as well as the risk that a failure to find one copy will result in inconsistencies within a program.
+
 Q. Why do we define a prototype?
+The Function prototype serves the following purposes –
+
+1) It tells the return type of the data that the function will return.
+2) It tells the number of arguments passed to the function.
+3) It tells the data types of the each of the passed arguments.
+4) Also it tells the order in which the arguments are passed to the function.
+
+Therefore essentially, function prototype specifies the input/output interlace to the function i.e. what to give to the function and what to expect from the function.
+
+Prototype of a function is also called signature of the function
+
 Q. Difference b/w virtual memory and physical memory? How does virtual to physical memory conversion work?
+Operating system concepts - chapter 7
 Q. Challenging work.. kerel crash on in packet skb-input null wala story batao..
 
 
@@ -355,6 +388,8 @@ Q. Difference between IPv4 and IPv6? Different type of IPv6 addresses.
 Q. How does fragment happens in IPv4 and IPv6?
 Q. How does ARP resolve happens in IPv4 and IPv6?
 Q. What is gracious ARP?
+A Gratuitous ARP is an ARP Response that was not prompted by an ARP Request. The Gratuitous ARP is sent as a broadcast, as a way for a node to announce or update its IP to MAC mapping to the entire network.
+
 Q. Two interfaces with different MTU. How does fragment happen? 
 Q. Find a loop in linked list and also the point from where the loop starts.
 Q. Draw threeway handshake considering window size of 1000 bytes. We have to send 2500 bytes to peer. Draw complete packet exchange with a sequence number. - Window size, mss, sequence number
