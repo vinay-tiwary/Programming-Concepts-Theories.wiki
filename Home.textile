@@ -395,6 +395,10 @@ Q. Find a loop in linked list and also the point from where the loop starts.
 Q. Draw threeway handshake considering window size of 1000 bytes. We have to send 2500 bytes to peer. Draw complete packet exchange with a sequence number. - Window size, mss, sequence number
 Q. Fragmentation in TCP packet, MSS concept?
 
+Amazon - 
+Q. No of swaps required in bubble sort?
+Q. Robo movement - three commands GLR. Find out if it will loop or not.
+
 
 
 
